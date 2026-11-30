@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: 'Poppins', system-ui, sans-serif;
+  --font-display: 'Poppins', system-ui, sans-serif;
+  --font-arabic: 'Cairo', 'Tahoma', sans-serif;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #070a12;
+  color: #e9eef7;
+  overflow-x: hidden;
+}
+
+/* Arabic typography swap */
+.font-arabic,
+.font-arabic body,
+html[dir='rtl'] body {
+  font-family: var(--font-arabic);
+}
+
+::selection {
+  background: rgba(67, 182, 73, 0.3);
+}
+
+@layer components {
+  .container-px {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .section {
+    @apply py-20 sm:py-28;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-parrot-green/15 px-4 py-1.5 text-sm font-semibold text-parrot-green ring-1 ring-parrot-green/20;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 focus:outline-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-parrot-red text-white shadow-[0_12px_34px_-10px_rgba(226,35,26,0.7)] hover:bg-parrot-red-dark hover:-translate-y-0.5;
+  }
+
+  .btn-green {
+    @apply btn bg-parrot-green text-white shadow-[0_12px_34px_-10px_rgba(67,182,73,0.7)] hover:bg-parrot-green-dark hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply btn border border-white/15 bg-white/5 text-white backdrop-blur hover:border-white/35 hover:bg-white/10 hover:-translate-y-0.5;
+  }
+
+  .btn-ghost {
+    @apply btn bg-white/10 text-white backdrop-blur hover:bg-white/20;
+  }
+
+  .heading {
+    @apply font-display font-extrabold tracking-tight text-white;
+  }
+
+  /* Glassy elevated card for the dark theme */
+  .card {
+    @apply rounded-3xl bg-surface/70 shadow-card ring-1 ring-white/10 backdrop-blur-sm;
+  }
+}
+
+/* Gradient text helper */
+.text-gradient {
+  background: linear-gradient(90deg, #ff5a4d, #ffb86b, #5fe06a);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 6s linear infinite;
+}
+
+/* Subtle dotted background for dark */
+.bg-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Aurora glow used behind sections */
+.aurora {
+  background:
+    radial-gradient(40% 50% at 15% 20%, rgba(226, 35, 26, 0.18), transparent 70%),
+    radial-gradient(45% 55% at 85% 30%, rgba(67, 182, 73, 0.16), transparent 70%);
+}
+
+/* Hide scrollbar for filter row */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Dark form controls */
+input,
+textarea,
+select {
+  color-scheme: dark;
+}
